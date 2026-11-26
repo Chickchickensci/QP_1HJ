@@ -1,34 +1,46 @@
+import java.util.Random;
 public class Held {
-    private String name;
-    private int lebenspunkte;
-    private int angriffskraft;
+    private Random random = new Random();	
+    public String name;
+    public int angriff;
+    public int leben;
+    public Waffe waffe;
 
-    public Held(String name, int lebenspunkte, int angriffskraft) {
+    public Held (int angriff, int leben, String name){
+        this.angriff = angriff;
+        this.leben = leben;
         this.name = name;
-        this.lebenspunkte = lebenspunkte;
-        this.angriffskraft = angriffskraft;
     }
 
-    // Der Held greift ein Monster an
-    public void angriff(Monster ziel) {
-        System.out.println(this.name + " greift " + ziel.getName() + " an und verursacht " + this.angriffskraft + " Schaden!");
-        ziel.schadenNehmen(this.angriffskraft);
+    public void setLeben(int newleben) {
+        leben = newleben;
     }
 
-    // Der Held erleidet Schaden
-    public void schadenNehmen(int schaden) {
-        this.lebenspunkte -= schaden;
-        if (this.lebenspunkte < 0) {
-            this.lebenspunkte = 0;
+    public void equipWaffe(Waffe newwaffe){
+        waffe = newwaffe;
+        setAngriff(angriff + newwaffe.angriff);
+        System.out.println(name +" hat die Waffe" + newwaffe.name + " aufgegriffen.");
+        System.out.println(name + " s neuer Angriff beträgt: " + angriff);
+    }
+
+    public void setAngriff(int newangriff){
+        angriff = newangriff;
+    }
+
+    public void kaempfen(Monster monster){
+        int ranangriff = random.nextInt(angriff+1);
+        int rananriffmonster = random.nextInt(monster.angriff+1);
+        if(ranangriff > rananriffmonster){
+            monster.setLeben(monster.leben - ranangriff);
+            System.out.println(name + " schlägt" + " " + monster.name +" " + Integer.toString(angriff));
+        }  
+        else {
+           leben -= rananriffmonster;
+           System.out.println(monster.name + " schlägt" + " " +  monster.name + " " + Integer.toString(angriff));
         }
-        System.out.println(this.name + " hat noch " + this.lebenspunkte + " Lebenspunkte.");
     }
 
-    public boolean istAmLeben() {
-        return this.lebenspunkte > 0;
-    }
+	public static void main (String[] arguments) {
 
-    public String getName() {
-        return this.name;
-    }
+	}
 }
